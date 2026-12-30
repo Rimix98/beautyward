@@ -1,0 +1,525 @@
+/* ---------------------------------------------------------------
+ * beautyWard - Tokyo Night inspired palette (supplied by themes.py)
+ * ------------------------------------------------------------- */
+
+Screen {
+    background: $bw-bg;
+    color: $bw-fg;
+}
+
+/* ------------------------------------------------------------ header */
+#topbar {
+    dock: top;
+    width: 100%;
+    height: auto;
+}
+
+#header {
+    height: 1;
+    width: 100%;
+    background: $bw-accent;
+    color: $bw-header-fg;
+    text-style: bold;
+    padding: 0 1;
+    content-align: left middle;
+}
+
+/* ----------------------------------------------------------- toolbar */
+#toolbar {
+    height: 3;
+    width: 100%;
+    layout: horizontal;
+    padding: 0 1;
+}
+
+#search {
+    width: 1fr;
+    height: 3;
+    border: round $bw-border;
+    background: $bw-panel;
+    color: $bw-fg;
+}
+
+#search:focus {
+    border: round $bw-accent;
+}
+
+#search > .input--placeholder {
+    color: $bw-muted;
+    text-style: italic;
+}
+
+#quickstats {
+    width: auto;
+    height: 3;
+    padding: 0 2;
+    content-align: right middle;
+    color: $bw-muted;
+}
+
+/* -------------------------------------------------------------- body */
+#body {
+    height: 1fr;
+    width: 100%;
+    layout: horizontal;
+}
+
+#sidebar {
+    width: 27;
+    min-width: 20;
+    height: 100%;
+    background: $bw-panel;
+    border-right: tall $bw-border;
+    color: $bw-fg;
+}
+
+#sidebar:focus {
+    background: $bw-panel-2;
+}
+
+#sidebar > .option-list--option-highlighted {
+    background: $bw-highlight;
+    text-style: bold;
+}
+
+#sidebar > .option-list--option {
+    color: $bw-fg;
+}
+
+#sidebar > .option-list--option-disabled {
+    color: $bw-disabled;
+    text-style: bold;
+}
+
+#table-wrap {
+    width: 1fr;
+    height: 100%;
+}
+
+#items {
+    width: 100%;
+    height: 100%;
+    background: $bw-bg;
+    padding: 0 1;
+}
+
+#items > .datatable--header {
+    background: $bw-panel-2;
+    color: $bw-accent;
+    text-style: bold;
+}
+
+#items > .datatable--odd-row {
+    background: $bw-panel 45%;
+}
+
+#items > .datatable--even-row {
+    background: $bw-bg;
+}
+
+#items:focus > .datatable--cursor {
+    background: $bw-selection;
+    color: $bw-cursor-fg;
+    text-style: bold;
+}
+
+#items > .datatable--cursor {
+    background: $bw-selection 70%;
+    color: $bw-cursor-fg;
+}
+
+/* ------------------------------------------------------- status bar */
+#bottombar {
+    dock: bottom;
+    width: 100%;
+    height: auto;
+}
+
+#statusbar {
+    height: 1;
+    width: 100%;
+    background: $bw-panel-2;
+    color: $bw-muted;
+    padding: 0 1;
+    content-align: left middle;
+}
+
+Footer {
+    dock: none;
+    height: 1;
+    width: 100%;
+    background: $bw-panel;
+    color: $bw-muted;
+}
+
+Footer > .footer-key--key {
+    background: $bw-accent;
+    color: $bw-header-fg;
+    text-style: bold;
+}
+
+Footer > .footer-key--description {
+    color: $bw-fg;
+}
+
+/* ----------------------------------------------------------- screens */
+ModalScreen {
+    align: center middle;
+    background: $bw-bg 93%;
+}
+
+#unlock-box,
+#error-box,
+#item-box,
+#health-box {
+    width: 78;
+    max-width: 94%;
+    height: auto;
+    max-height: 90%;
+    background: $bw-panel;
+    border: round $bw-accent;
+    padding: 1 2;
+}
+
+#health-box {
+    width: 88;
+}
+
+#error-box {
+    border: round $bw-red;
+}
+
+#unlock-title,
+#error-title {
+    text-style: bold;
+    color: $bw-accent;
+    width: 100%;
+    content-align: center middle;
+    padding: 0 0 1 0;
+}
+
+#error-title {
+    color: $bw-red;
+}
+
+#unlock-hint,
+#error-detail {
+    color: $bw-muted;
+    width: 100%;
+    padding: 1 0 0 0;
+}
+
+#password-row {
+    width: 100%;
+    height: auto;
+}
+
+#password {
+    width: 1fr;
+    border: round $bw-border;
+    background: $bw-panel-2;
+}
+
+#password:focus {
+    border: round $bw-accent;
+}
+
+#password-toggle {
+    width: auto;
+    min-width: 11;
+    height: 3;
+    margin: 0 0 0 1;
+}
+
+#unlock-error {
+    color: $bw-red;
+    width: 100%;
+    padding: 1 0 0 0;
+}
+
+#unlock-buttons,
+#error-buttons {
+    width: 100%;
+    height: auto;
+    padding: 1 0 0 0;
+    align-horizontal: center;
+}
+
+#unlock-buttons Button,
+#error-buttons Button {
+    margin: 0 1;
+}
+
+#unlock-help {
+    width: 100%;
+    color: $bw-muted;
+    padding: 1 0 0 0;
+    content-align: center middle;
+}
+
+#item-title {
+    width: 100%;
+    text-style: bold;
+    color: $bw-accent;
+    padding: 0 0 1 0;
+}
+
+#item-body {
+    width: 100%;
+    height: auto;
+    max-height: 24;
+    overflow-y: auto;
+    background: $bw-panel-2;
+    padding: 1 1;
+    border: tall $bw-border;
+}
+
+#item-body:focus {
+    border: tall $bw-accent;
+}
+
+#item-body-content {
+    width: 100%;
+    height: auto;
+}
+
+#item-keys {
+    width: 100%;
+    color: $bw-muted;
+    padding: 1 0 0 0;
+}
+
+/* ------------------------------------------------------------- health */
+#health-title {
+    width: 100%;
+    padding: 0 0 0 0;
+}
+
+#health-summary {
+    width: 100%;
+    padding: 0 0 1 0;
+}
+
+#health-body {
+    width: 100%;
+    height: auto;
+    max-height: 22;
+    overflow-y: auto;
+    background: $bw-panel-2;
+    padding: 1 1;
+    border: tall $bw-border;
+}
+
+#health-body:focus {
+    border: tall $bw-accent;
+}
+
+#health-body-content {
+    width: 100%;
+    height: auto;
+}
+
+#health-keys {
+    width: 100%;
+    color: $bw-muted;
+    padding: 1 0 0 0;
+}
+
+/* ------------------------------------------------------------ preview */
+#preview {
+    width: 38;
+    min-width: 30;
+    height: 100%;
+    background: $bw-panel;
+    border-left: tall $bw-border;
+    padding: 1 1;
+    overflow-y: auto;
+}
+
+#preview.hidden {
+    display: none;
+}
+
+#preview-content {
+    width: 100%;
+    height: auto;
+}
+
+/* ------------------------------------------------------------- palette */
+#palette-box,
+#edit-box,
+#gen-box,
+#confirm-box {
+    width: 84;
+    max-width: 94%;
+    height: auto;
+    max-height: 92%;
+    background: $bw-panel;
+    border: round $bw-accent;
+    padding: 1 2;
+}
+
+#palette-title,
+#edit-title,
+#gen-title,
+#confirm-title {
+    width: 100%;
+    text-style: bold;
+    color: $bw-accent;
+    padding: 0 0 1 0;
+}
+
+#palette-input,
+#edit-name,
+#edit-username,
+#edit-password,
+#edit-url,
+#edit-totp,
+#gen-length,
+#gen-separator {
+    width: 100%;
+    border: round $bw-border;
+    background: $bw-panel-2;
+    color: $bw-fg;
+}
+
+#palette-input:focus,
+#edit-name:focus,
+#edit-username:focus,
+#edit-password:focus,
+#edit-url:focus,
+#edit-totp:focus,
+#gen-length:focus,
+#gen-separator:focus {
+    border: round $bw-accent;
+}
+
+#palette-list {
+    width: 100%;
+    height: auto;
+    max-height: 16;
+    background: $bw-panel-2;
+    border: tall $bw-border;
+}
+
+#palette-list:focus {
+    border: tall $bw-accent;
+}
+
+#palette-keys,
+#edit-keys,
+#edit-error,
+#gen-strength,
+#confirm-body {
+    width: 100%;
+    color: $bw-muted;
+    padding: 1 0 0 0;
+}
+
+#edit-error {
+    color: $bw-red;
+    padding: 0 0 1 0;
+}
+
+#gen-result {
+    width: 100%;
+    height: auto;
+    min-height: 3;
+    background: $bw-panel-2;
+    border: tall $bw-border;
+    padding: 1 1;
+    content-align: center middle;
+    color: $bw-green;
+    text-style: bold;
+}
+
+#edit-body {
+    width: 100%;
+    height: auto;
+    max-height: 18;
+    overflow-y: auto;
+}
+
+#edit-field-row,
+#gen-controls,
+#edit-buttons,
+#gen-buttons,
+#confirm-buttons {
+    width: 100%;
+    height: auto;
+}
+
+#gen-controls {
+    padding: 1 0 0 0;
+}
+
+#gen-controls Input {
+    width: 12;
+    margin: 0 1 0 0;
+}
+
+#gen-controls Select {
+    width: 20;
+    margin: 0 1 0 0;
+}
+
+#gen-keys {
+    width: 100%;
+    color: $bw-muted;
+    padding: 1 0 0 0;
+}
+
+#gen-options {
+    width: 100%;
+    height: auto;
+    layout: horizontal;
+}
+
+#gen-options Checkbox {
+    width: auto;
+    margin: 0 1 0 0;
+}
+
+#edit-notes {
+    width: 100%;
+    height: 4;
+    border: round $bw-border;
+    background: $bw-panel-2;
+    color: $bw-fg;
+}
+
+#edit-notes:focus {
+    border: round $bw-accent;
+}
+
+#edit-body Select {
+    width: 1fr;
+    margin: 0 1 0 0;
+}
+
+#edit-buttons,
+#gen-buttons,
+#confirm-buttons {
+    padding: 1 0 0 0;
+    align-horizontal: center;
+}
+
+#edit-buttons Button,
+#gen-buttons Button,
+#confirm-buttons Button {
+    margin: 0 1;
+}
+
+#confirm-box {
+    width: 66;
+    border: round $bw-red;
+}
+
+#confirm-title {
+    color: $bw-red;
+}
+
+/* ------------------------------------------------------------- misc */
+LoadingIndicator {
+    color: $bw-accent;
+}

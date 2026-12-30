@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+rust_core/target/
+beautyward/_core*.so
+beautyward/_core*.pyd
+beautyward/_core*.dylib
+.ruff_cache/

@@ -1,0 +1,22 @@
+[package]
+name = "beautyward-core"
+version = "0.1.0"
+edition = "2021"
+description = "Native Rust acceleration for beautyWard (search, health analysis)"
+license = "MIT"
+
+[lib]
+name = "_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "=0.28.3", features = ["extension-module"] }
+chrono = { version = "0.4.42", default-features = false, features = ["std"] }
+hmac = "=0.12.1"
+sha1 = "=0.10.6"
+sha2 = "=0.10.9"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "symbols"

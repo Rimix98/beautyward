@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beautyward"
+version = "0.1.0"
+description = "beaw - a beautiful terminal UI for browsing a Bitwarden vault (bw list)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "beautyWard" }]
+keywords = ["bitwarden", "tui", "password-manager", "textual", "cli"]
+dependencies = [
+    "textual>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+beaw = "beautyward.cli:main"
+beautyward = "beautyward.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["beautyward*"]
+
+[tool.setuptools.package-data]
+beautyward = ["*.css", "_core*.so", "_core*.pyd", "_core*.dylib"]
